@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Availability Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="dashboard-header">
+      <div class="header-text">
+        <h1>Team Availability Tracker</h1>
+        <p class="subtitle">Real-time team status and availability overview</p>
+      </div>
+
+      <!-- Summary counters updated automatically after server confirmation -->
+      <section class="summary-grid" aria-label="Availability summary" aria-live="polite">
+        <div class="summary-card summary-total">
+          <span class="summary-label">Total Members</span>
+          <strong class="summary-value" id="total-count">0</strong>
+        </div>
+        <div class="summary-card summary-available">
+          <span class="summary-label">Available</span>
+          <strong class="summary-value" id="available-count">0</strong>
+        </div>
+        <div class="summary-card summary-unavailable">
+          <span class="summary-label">Unavailable</span>
+          <strong class="summary-value" id="unavailable-count">0</strong>
+        </div>
+      </section>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- Error banner shown when API or network requests fail -->
+      <div id="error-banner" class="error-banner" role="alert" hidden>
+        <span id="error-message" class="error-message"></span>
+        <button type="button" id="dismiss-error" class="dismiss-btn" aria-label="Dismiss error message">
+          &times;
+        </button>
+      </div>
+
+      <!-- Loading state -->
+      <p id="loading-state" class="loading-state">Loading team members...</p>
+
+      <!-- Responsive grid of team member cards -->
+      <section id="team-grid" class="team-grid" aria-label="Team members"></section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
